@@ -55,7 +55,7 @@ def optimize_k(data:NDArray, max_k:int = 10, diagnostic_panel:bool = True) -> se
     points = np.column_stack([normed_ks, normed_inertias])
     p1, p2 = points[0], points[-1]
     line = p2 - p1
-    distances = (line[0] * (p1 - points)[:, 1]) - (line[1] * (p1 - points)[:, 0]) / np.linalg.norm(line)
+    distances = np.abs(line[0] * (p1 - points)[:, 1] - line[1] * (p1 - points)[:, 0]) / np.linalg.norm(line)
     distances = np.abs(distances)
 
     if diagnostic_panel:
